@@ -1,0 +1,26 @@
+[Unit]
+Description=Base de données PostgreSQL
+After=app-network.network pgdata.volume
+
+[Container]
+Image=docker.io/library/postgres:16-alpine
+Network=app-network.network
+Volume=pgdata.volume:/var/lib/postgresql/data:Z
+
+# Variables d'environnement
+Environment=POSTGRES_USER=app
+Environment=POSTGRES_PASSWORD=secret
+Environment=POSTGRES_DB=myapp
+
+# Healthcheck
+HealthCmd=pg_isready -U app -d myapp
+HealthInterval=10s
+HealthTimeout=5s
+HealthRetries=3
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

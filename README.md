@@ -55,3 +55,5 @@ OPTIONS="-F 2"
 https://blog.stephane-robert.info/docs/conteneurs/moteurs-conteneurs/podman/quadlet/
 
 https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html
+
+https://www.redhat.com/en/blog/create-rpm-package
